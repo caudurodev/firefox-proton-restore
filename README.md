@@ -46,7 +46,39 @@ that are still compiled into the binary.
 
 ## Install
 
-### The three manual steps
+### One line
+
+macOS / Linux — Terminal:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/caudurodev/firefox-proton-restore/main/get.sh | sh
+```
+
+Windows — PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/caudurodev/firefox-proton-restore/main/install.ps1 | iex
+```
+
+The installer prints the Firefox profile it found, asks once, copies the theme
+and offers to restart Firefox for you. Prefer to read before running? `get.sh`
+is 40 lines and only downloads the repo and calls `install.sh`.
+
+### Point and click
+
+1. **Download the [latest release](https://github.com/caudurodev/firefox-proton-restore/releases/latest)**
+   (`ProtonRestore.zip`) and unzip it.
+2. Double-click **`install.command`** on macOS, **`install.bat`** on Windows.
+3. Confirm the dialog. That is the whole install.
+
+macOS may refuse the first launch with *"install.command cannot be opened
+because it is from an unidentified developer"* — that is Gatekeeper on an
+unsigned script. Open **System Settings → Privacy & Security**, click
+**Open Anyway** next to it, then double-click again. It only happens once.
+
+### By hand
+
+No scripts, any OS:
 
 1. In `about:config`, set
    `toolkit.legacyUserProfileCustomizations.stylesheets` to `true`.
@@ -57,20 +89,20 @@ that are still compiled into the binary.
 
 Quit Firefox completely (macOS: <kbd>Cmd</kbd>+<kbd>Q</kbd>) and start it again.
 
-### Or let the script do it
+### What the installers touch
 
-```bash
-git clone https://github.com/caudurodev/firefox-proton-restore.git
-cd firefox-proton-restore
-./install.sh --dry-run     # shows the profile it found, changes nothing
-./install.sh               # copies the theme, enables the pref, asks first
-```
+Exactly two things inside one Firefox profile:
 
-The script handles the macOS and Linux profile paths, backs up an existing
-`chrome` folder, and refuses to guess if it cannot find a profile — pass
-`--profile "/path/to/profile"` in that case. Windows users: follow the three
-manual steps above; the profile folders live under
-`%APPDATA%\Mozilla\Firefox\Profiles\`.
+- `<profile>/chrome/` — the theme. An existing folder of that name is moved to
+  `chrome.backup-<timestamp>`, never deleted, so re-running is also how you
+  update or switch to a new version.
+- one line appended to `<profile>/user.js` —
+  `user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);`
+
+Nothing else is created, downloaded permanently, or left behind. If several
+Firefox profiles exist, the installer shows them and asks instead of guessing;
+`--profile "<path>"` / `-Profile "<path>"` skips the question, `--dry-run` /
+`-DryRun` only reports what it would do.
 
 ## Files
 
@@ -87,7 +119,11 @@ chrome/
   variants/
     square-corners.css     optional: no rounding anywhere
     compact.css            optional: tighter toolbars, tabs and menus
-install.sh                 macOS/Linux installer
+install.sh                 macOS/Linux installer (CLI)
+install.command            double-click entry point for macOS
+install.ps1                Windows installer
+install.bat                double-click entry point for Windows
+get.sh                     bootstrap used by the one-line install
 ```
 
 Each module is commented with the Proton value it restores and why Nova changed
