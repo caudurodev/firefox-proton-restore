@@ -167,11 +167,11 @@ resolve_profile() {
   fi
 
   local -a all_labels=() all_paths=() all_kinds=()
-  local root ini label path kind
+  local root ini label path kind blocked=0
   while IFS= read -r root; do
     [ -d "$root" ] || continue
     ini="$root/profiles.ini"
-    [ -f "$ini" ] || continue
+    if [ ! -r "$ini" ]; then blocked=1; continue; fi
     while IFS=$'\t' read -r label path kind; do
       [ -n "${path:-}" ] || continue
       all_labels+=("$label"); all_paths+=("$path"); all_kinds+=("$kind")
@@ -179,6 +179,9 @@ resolve_profile() {
   done < <(profile_roots)
 
   if [ ${#all_paths[@]} -eq 0 ]; then
+    if [ $blocked -eq 1 ]; then
+      fail "macOS blocked access to the Firefox data folder. Give Terminal (or the app you ran this from) Full Disk Access in System Settings -> Privacy & Security, then run it again — or pass --profile \"<profile folder>\" (about:support -> Profile Folder)."
+    fi
     fail "No Firefox profile found. Start Firefox once, then run this again — or pass --profile \"<profile folder>\" (about:support -> Profile Folder)."
   fi
 
