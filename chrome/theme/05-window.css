@@ -1,0 +1,38 @@
+/* =============================================================================
+   Nova → Proton: window chrome
+   Removes the violet-to-orange wash Nova paints across the toolbox and the
+   floating space it adds around the toolbars.
+   ========================================================================== */
+
+/* The gradient is applied as a background image on the toolbox. */
+#navigator-toolbox {
+  background-image: none !important;
+}
+
+/* Nova gives the toolbox a drop shadow so it appears to float above the page.
+   Proton separates chrome and content with a 1px line. */
+#navigator-toolbox::after {
+  box-shadow: none !important;
+  height: 1px !important;
+  background-color: var(--chrome-content-separator-color) !important;
+}
+
+/* Nova's tab strip is padded like a floating bar; Proton tabs sit flush. */
+#TabsToolbar {
+  padding-inline: 0 !important;
+}
+
+/* Keep the page frame flat like Proton. */
+#tabbrowser-tabbox,
+#browser {
+  --content-area-shadow: none !important;
+}
+
+/*"List all tabs" got a magnifier-plus-window icon in Nova; Proton drew a plain
+  chevron. The old asset is no longer shipped, so the chevron is inlined. */
+#alltabs-button > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+  list-style-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path fill="context-fill" d="M3.3 5.75a1 1 0 0 1 1.4 0L8 9l3.3-3.25a1 1 0 1 1 1.4 1.42l-4 3.95a1 1 0 0 1-1.4 0l-4-3.95a1 1 0 0 1 0-1.42Z"/></svg>') !important;
+  -moz-context-properties: fill !important;
+  width: 16px !important;
+  height: 16px !important;
+}

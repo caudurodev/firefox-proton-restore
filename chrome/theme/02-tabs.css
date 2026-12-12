@@ -1,0 +1,62 @@
+/* =============================================================================
+   Nova → Proton: tab strip
+   Nova turned tabs into filled, free-floating pills with a violet-to-orange
+   gradient on the selected tab. Proton tabs are flat: a transparent strip with
+   a solid selected tab and no gradient.
+   ========================================================================== */
+
+:root {
+  /* Proton geometry. Nova shrank tabs to 32px and added 6px block margins. */
+  --tab-min-height: 36px !important;
+  --tab-margin-block: 4px !important;
+  --tab-content-button-size: 24px !important;
+  --tab-content-button-padding: var(--tab-close-button-padding) !important;
+  --tab-group-label-size: 24px !important;
+  --tab-padding-inline: 8px !important;
+  --tab-icon-margin-inline-end: 5.5px !important;
+
+  /* Proton colours: only the selected tab gets a background, and it takes the
+     toolbar colour with a level-1 shadow instead of a gradient border. */
+  --tab-background-color: transparent !important;
+  --tab-background-color-hover: color-mix(in srgb, currentColor 11%, transparent) !important;
+  --tab-background-color-selected: light-dark(#ffffff, rgba(106, 106, 120, 0.7)) !important;
+  --tab-text-color-selected: light-dark(rgb(21, 20, 26), #fbfbfe) !important;
+  --tab-border-color: transparent !important;
+  --tab-border-color-hover: transparent !important;
+  --tab-border-color-selected: transparent !important;
+  --tab-box-shadow-selected: var(--box-shadow-level-1) !important;
+  --tab-outline-offset: calc(-1 * var(--border-width)) !important;
+}
+
+:root[uidensity="compact"] {
+  --tab-min-height: 29px !important;
+}
+
+/* The gradient border is a 1px transparent border plus a two-layer background
+   on the selected tab; both have to be neutralised. */
+.tab-background {
+  border-width: 0 !important;
+  background: var(--tab-background-color) !important;
+  border-radius: var(--tab-border-radius) !important;
+  outline: 1px solid var(--tab-border-color) !important;
+  box-shadow: none !important;
+}
+
+.tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected], [multiselected]) {
+  background: var(--tab-background-color-hover) !important;
+  outline-color: var(--tab-border-color-hover) !important;
+}
+
+.tabbrowser-tab > .tab-stack > .tab-background:is([selected], [multiselected]) {
+  background: var(--tab-background-color-selected) !important;
+  outline-color: var(--tab-border-color-selected) !important;
+  box-shadow: var(--tab-box-shadow-selected) !important;
+}
+
+/* Proton's container line sits flush inside the tab instead of being drawn as
+   a rounded bar above it. */
+.tab-context-line {
+  border-radius: var(--border-radius-xsmall) !important;
+  margin-inline: calc(var(--tab-border-radius) / 2) !important;
+  inset-block-start: auto !important;
+}

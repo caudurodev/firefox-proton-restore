@@ -1,0 +1,39 @@
+/* =============================================================================
+   Optional variant: no rounding at all
+   ---------------------------------------------------------------------------
+   Some people do not want 8px corners either. This flattens every rounded
+   surface in the chrome: tabs, buttons, the address bar, menus, panels and
+   input fields.
+
+   Use it after chrome/userChrome.css, either by adding the line
+     @import url("variants/square-corners.css");
+   to the end of userChrome.css, or by copying the rules below into it.
+   ========================================================================== */
+
+:root {
+  --border-radius-xsmall: 0px !important;
+  --border-radius-small: 0px !important;
+  --border-radius-medium: 0px !important;
+  --border-radius-large: 0px !important;
+  --border-radius-xlarge: 0px !important;
+
+  --button-border-radius: 0px !important;
+  --toolbarbutton-border-radius: 0px !important;
+  --input-border-radius: 0px !important;
+  --input-search-border-radius: 0px !important;
+  --popup-border-radius: 0px !important;
+  --panel-menuitem-border-radius: 0px !important;
+
+  --urlbar-border-radius: 0px !important;
+  --urlbarview-border-radius: 0px !important;
+  --urlbar-inner-border-radius: 0px !important;
+  --tab-border-radius: 0px !important;
+}
+
+.tab-background,
+.urlbarView-row-inner,
+.subviewbutton,
+menupopup > menuitem,
+menupopup > menu {
+  border-radius: 0 !important;
+}

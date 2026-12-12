@@ -1,0 +1,36 @@
+/* =============================================================================
+   Nova → Proton: panels, menus and popups
+   Nova rounded every popup to 24px and every menu entry to 16px. These put the
+   old 8px / 4px geometry back (the token half lives in 01-tokens.css).
+   ========================================================================== */
+
+:root {
+  --promo-border-radius: var(--border-radius-medium) !important;
+  --panel-border-radius: var(--border-radius-medium) !important;
+  --menuitem-border-radius: var(--border-radius-small) !important;
+  --arrowpanel-border-radius: var(--popup-border-radius) !important;
+  --arrowpanel-padding: var(--panel-padding) !important;
+}
+
+/* Menus and arrow panels take the popup radius. */
+menupopup,
+panel,
+panelview,
+panelmultiview {
+  --panel-border-radius: var(--popup-border-radius) !important;
+  --panel-menuitem-border-radius: var(--border-radius-small) !important;
+}
+
+/* Proton menu items are near-square; Nova's are 16px pills. */
+.subviewbutton,
+.panel-banner-item,
+toolbarbutton.subviewbutton,
+menupopup > menuitem,
+menupopup > menu {
+  border-radius: var(--border-radius-small) !important;
+}
+
+/* Proton panels have no coloured focus halo around hovered rows. */
+.subviewbutton:hover:not([disabled]) {
+  outline: none !important;
+}

@@ -1,0 +1,25 @@
+/* =============================================================================
+   Proton Restore — userChrome.css
+   ---------------------------------------------------------------------------
+   Restores the pre-Nova (Proton) look to Firefox 162 and later, where the Nova
+   redesign can no longer be turned off.
+
+   Install:
+     1. about:config → toolkit.legacyUserProfileCustomizations.stylesheets = true
+     2. about:support → "Open Profile Folder"
+     3. drop the "chrome" folder from this repo into that profile folder
+     4. restart Firefox
+
+   https://github.com/caudurodev/firefox-proton-restore
+   ========================================================================== */
+
+@import url("theme/01-tokens.css");
+@import url("theme/02-tabs.css");
+@import url("theme/03-address-bar.css");
+@import url("theme/04-panels.css");
+@import url("theme/05-window.css");
+
+/* Optional extras — uncomment one line to use:
+   @import url("variants/square-corners.css");   no rounding anywhere
+   @import url("variants/compact.css");          tighter toolbars and tabs
+*/

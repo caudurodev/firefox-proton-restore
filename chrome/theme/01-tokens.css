@@ -1,0 +1,106 @@
+/* =============================================================================
+   Nova → Proton: design tokens
+   Restores the radius scale, accent colour, surfaces and icon sizes Firefox
+   used before the Nova redesign (Firefox 115 – 161).
+   Every declaration is !important because userChrome.css is a user-origin
+   stylesheet: without it, Firefox's own (author-origin) rules win.
+   ========================================================================== */
+
+:root {
+  /* ----- Corner radius ----------------------------------------------------
+     Nova doubled the whole radius scale and then pointed buttons at
+     --border-radius-xlarge (24px), which is why buttons, the address bar and
+     menu entries all became pills. */
+  --border-radius-xsmall: 2px !important;
+  --border-radius-small: 4px !important;
+  --border-radius-medium: 8px !important;
+  --border-radius-large: 16px !important;
+  --border-radius-xlarge: 16px !important; /* Nova-only token, old scale */
+
+  --button-border-radius: var(--border-radius-medium) !important;
+  --toolbarbutton-border-radius: var(--button-border-radius) !important;
+  --input-border-radius: var(--border-radius-medium) !important;
+  --input-search-border-radius: var(--input-border-radius) !important;
+  --popup-border-radius: var(--border-radius-medium) !important;
+  --panel-menuitem-border-radius: var(--border-radius-small) !important;
+  --link-border-radius-focus: var(--border-radius-small) !important;
+
+  /* ----- Accent colour ----------------------------------------------------
+     Nova moved the accent from blue to violet and tinted the whole palette. */
+  --color-accent-primary: light-dark(#0060df, #00ddff) !important;
+  --color-accent-primary-hover: light-dark(#0250bb, #80ebff) !important;
+  --color-accent-primary-active: light-dark(#054096, #aaf2ff) !important;
+  --color-accent-primary-selected: light-dark(#0060df, #00ddff) !important;
+  --color-accent-attention: light-dark(#2ac3a2, #54ffbd) !important;
+  --toolbarbutton-icon-fill-attention: light-dark(#0060df, #00ddff) !important;
+
+  --background-color-information: light-dark(#e2f7ff, #00317e) !important;
+  --background-color-success: light-dark(#e8ffe2, #233a00) !important;
+  --background-color-warning: light-dark(#fff5e2, #3e1d00) !important;
+  --background-color-critical: light-dark(#ffe8ea, #210f14) !important;
+  --icon-color-information: light-dark(#0060df, #84c6ff) !important;
+  --icon-color-success: light-dark(#00693a, #8adf8d) !important;
+  --icon-color-warning: light-dark(#7c3d00, #fbcc77) !important;
+  --icon-color-critical: light-dark(#b20037, #ffb6bf) !important;
+
+  /* ----- Shadow -----------------------------------------------------------
+     Nova flattened every surface by making the shadow colours transparent. */
+  --box-shadow-color-darker-layer-1: light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.2)) !important;
+  --box-shadow-color-darker-layer-2: light-dark(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.4)) !important;
+  --box-shadow-color-lighter-layer-1: light-dark(rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.15)) !important;
+  --box-shadow-color-lighter-layer-2: light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.2)) !important;
+
+  /* ----- Toolbar surfaces -------------------------------------------------
+     Nova tinted the toolbox white (light) / near-black (dark) and painted a
+     violet-to-orange gradient across it. */
+  --toolbar-background-color: light-dark(#f9f9fb, #2b2a33) !important;
+  --toolbox-background-color: light-dark(rgb(234, 234, 237), #1c1b22) !important;
+  --toolbox-background-color-inactive: var(--toolbox-background-color) !important;
+  --toolbox-background-gradient: none !important;
+  --toolbox-background-image: none !important;
+  --toolbar-padding-inline: 8px !important;
+
+  /* ----- Text and icons ---------------------------------------------------
+     Nova replaced the neutral greys with a violet-tinted ramp. */
+  --text-color: light-dark(#15141a, #fbfbfe) !important;
+  --text-color-error: light-dark(#b20037, #ffb6bf) !important;
+  --toolbox-text-color: light-dark(#15141a, #fbfbfe) !important;
+  --toolbox-text-color-current: currentColor !important;
+  --icon-color: light-dark(#5b5b66, #fbfbfe) !important;
+  --toolbarbutton-icon-fill: light-dark(color-mix(in srgb, currentColor 69%, transparent), currentColor) !important;
+  --toolbarbutton-outline-color: transparent !important;
+  --toolbarbutton-outline-color-hover: transparent !important;
+  --toolbarbutton-outline-color-active: transparent !important;
+  --toolbarbutton-background-color-hover: color-mix(in srgb, currentColor 17%, transparent) !important;
+  --toolbarbutton-background-color-active: color-mix(in srgb, currentColor 30%, transparent) !important;
+  --toolbarbutton-opacity-disabled: 0.4 !important;
+  --toolbarbutton-outline-offset: calc(-1 * var(--border-width)) !important;
+
+  /* ----- Address bar / search field -------------------------------------- */
+  --toolbar-field-background-color: light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3)) !important;
+  --toolbar-field-background-color-focus: light-dark(#ffffff, #42414d) !important;
+  --toolbar-field-border-color: transparent !important;
+  --toolbar-field-border-color-focus: color-mix(in srgb, var(--focus-outline-color) 50%, transparent) !important;
+  --toolbar-field-text-color: light-dark(#15141a, #fbfbfe) !important;
+  --toolbar-field-text-color-focus: light-dark(#000000, #fbfbfe) !important;
+
+  /* ----- Panels and menus ------------------------------------------------- */
+  --panel-background-color: light-dark(#ffffff, rgb(66, 65, 77)) !important;
+  --panel-text-color: light-dark(#000000, rgb(251, 251, 254)) !important;
+  --popup-border-color: light-dark(rgb(240, 240, 244), rgb(82, 82, 94)) !important;
+  --panel-padding: 16px !important;
+  --panel-menuitem-margin-inline: 8px !important;
+  --panel-menuitem-padding-block: 8px !important;
+  --panel-menuitem-padding-inline: 8px !important;
+  --info-bar-margin: 4px !important;
+  --card-gap: var(--card-padding) !important;
+  --card-header-background-color: initial !important;
+  --card-header-border-color: transparent !important;
+
+  /* ----- Icon sizes -------------------------------------------------------
+     Nova tied these to a new spacing scale, which grew most toolbar icons. */
+  --icon-size-xsmall: 12px !important;
+  --icon-size-small: 16px !important;
+  --icon-size-large: 24px !important;
+  --icon-size-xlarge: 32px !important;
+}

@@ -1,0 +1,32 @@
+/* =============================================================================
+   Optional variant: compact chrome
+   ---------------------------------------------------------------------------
+   Nova made toolbars, tabs and menu rows taller than they were. This variant
+   tightens them further than the default restore, close to what Firefox's own
+   "Compact" density used to look like.
+
+   Use it after chrome/userChrome.css, either by adding the line
+     @import url("variants/compact.css");
+   to the end of userChrome.css, or by copying the rules below into it.
+   ========================================================================== */
+
+:root,
+:root[uidensity="compact"] {
+  --tab-min-height: 28px !important;
+  --tab-margin-block: 2px !important;
+  --tab-margin-block-vertical: 1px !important;
+  --tab-padding-inline: 6px !important;
+  --tab-content-button-size: 20px !important;
+
+  --toolbar-padding-inline: 6px !important;
+
+  --urlbar-margin-inline: 3px !important;
+  --urlbar-padding-block: 3px !important;
+  --urlbar-height: max(28px, 1.4em) !important;
+
+  --panel-menuitem-padding-block: 6px !important;
+  --panel-menuitem-padding-inline: 6px !important;
+  --panel-padding: 12px !important;
+
+  --icon-size-large: 20px !important;
+}

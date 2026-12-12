@@ -1,0 +1,36 @@
+/* =============================================================================
+   Proton Restore — userContent.css
+   ---------------------------------------------------------------------------
+   Only the internal "new tab" pages are touched here. Nova rebuilt that page's
+   layout as well as its styling; the layout is left alone, but the corner
+   radii, the accent colour and the page background go back to their pre-Nova
+   values.
+
+   Every declaration needs !important: userContent.css is a user-origin sheet,
+   so Firefox's own rules win over it.
+   ========================================================================== */
+
+@-moz-document url("about:newtab"), url("about:home"), url("about:privatebrowsing") {
+  :root,
+  :root.nova-tokens {
+    /* Radius scale */
+    --border-radius-xsmall: 2px !important;
+    --border-radius-small: 4px !important;
+    --border-radius-medium: 8px !important;
+    --border-radius-large: 16px !important;
+    --border-radius-xlarge: 16px !important;
+    --button-border-radius: var(--border-radius-medium) !important;
+    --panel-menuitem-border-radius: var(--border-radius-small) !important;
+
+    /* Surfaces */
+    --background-color-canvas: light-dark(#f9f9fb, #1c1b22) !important;
+    --background-color-box: light-dark(#ffffff, #2b2a33) !important;
+    --text-color: light-dark(#15141a, #fbfbfe) !important;
+
+    /* Accent: blue instead of Nova's violet */
+    --color-accent-primary: light-dark(#0060df, #00ddff) !important;
+    --color-accent-primary-hover: light-dark(#0250bb, #80ebff) !important;
+    --color-accent-primary-active: light-dark(#054096, #aaf2ff) !important;
+    --focus-outline-color: light-dark(#0060df, #00ddff) !important;
+  }
+}

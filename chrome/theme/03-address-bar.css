@@ -1,0 +1,58 @@
+/* =============================================================================
+   Nova → Proton: address bar and search field
+   Nova made the field a pill (radius = popup radius = 24px), removed its border
+   and grew it while results are open. Proton keeps an 8px rounded rectangle
+   with a 1px border and a 2px focus ring.
+   ========================================================================== */
+
+:root {
+  --urlbar-border-radius: var(--button-border-radius) !important;                /* 8px  */
+  --urlbarview-border-radius: calc(var(--button-border-radius) + 2px) !important; /* 10px */
+  --urlbar-inner-border-radius: calc(var(--urlbar-border-radius) - 1px) !important;
+  --urlbar-margin-inline: 5px !important;
+  --urlbar-padding-block: 4px !important;
+
+  /* Proton derives the inner geometry from a 1px border instead of padding a
+     transparent container. */
+  --urlbar-input-container-padding: round(up, 1px, env(hairline)) !important;
+  --urlbar-basic-component-size: calc(
+    var(--urlbar-height) - 2 * (var(--urlbar-input-container-border-width) + var(--urlbar-input-container-padding))
+  ) !important;
+  --urlbar-icon-padding: calc((var(--urlbar-height) - 2px - 2px - 16px) / 2) !important;
+  --urlbar-component-gap: 0px !important;
+  --urlbar-background-overhang-open: 0px !important;
+
+  /* Field chrome: 1px border, accent focus ring, no drop shadow while open. */
+  --urlbar-background-border: var(--urlbar-input-container-border-width) solid var(--toolbar-field-border-color) !important;
+  --urlbar-background-border-open: var(--urlbar-input-container-border-width) solid var(--panel-border-color) !important;
+  --urlbar-background-border-focused: var(--urlbar-background-border) !important;
+  --urlbar-background-box-shadow-open: 0 2px 14px var(--chrome-box-shadow) !important;
+  --urlbar-background-outline-focused: var(--focus-outline-width) solid var(--toolbar-field-border-color-focus) !important;
+  --urlbar-input-container-border: var(--urlbar-input-container-border-width) solid transparent !important;
+  --urlbar-input-container-outline-open: none !important;
+  --urlbar-input-container-outline-open-focused: none !important;
+  --urlbar-input-container-outline-offset-open: 0px !important;
+  --urlbar-input-growth-open-inline: var(--urlbar-margin-inline) !important;
+  --urlbar-input-growth-open-block: 4px !important;
+  --urlbar-searchmode-switcher-panel-list-min-width: auto !important;
+}
+
+/* Nova dropped these two rules from the input container along with its border. */
+.urlbar-input-container {
+  padding-inline-end: 0 !important;
+  border: var(--urlbar-input-container-border) !important;
+}
+
+.urlbar-input {
+  line-height: calc(var(--urlbar-height) - 2 * var(--urlbar-input-container-border-width)) !important;
+}
+
+/* The search bar follows the same geometry as the address bar. */
+#searchbar {
+  border-radius: var(--urlbar-border-radius) !important;
+}
+
+/* Nova renders result rows as pills inside a very round panel. */
+.urlbarView-row-inner {
+  border-radius: var(--border-radius-small) !important;
+}
