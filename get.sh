@@ -12,7 +12,7 @@ set -eu
 
 REPO="caudurodev/firefox-proton-restore"
 BRANCH="main"
-URL="https://codeload.github.com/$REPO/tar.gz/refs/$BRANCH"
+URL="https://codeload.github.com/$REPO/tar.gz/refs/heads/$BRANCH"
 
 command -v curl >/dev/null 2>&1 || { echo "error: curl is required." >&2; exit 1; }
 command -v tar >/dev/null 2>&1 || { echo "error: tar is required." >&2; exit 1; }
