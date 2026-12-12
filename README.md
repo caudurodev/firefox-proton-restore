@@ -46,48 +46,66 @@ that are still compiled into the binary.
 
 ## Install
 
-### One line
+### macOS: double-click, no Terminal
 
-macOS / Linux — Terminal:
+1. Download **`ProtonRestore-macOS.zip`** from the
+   [latest release](https://github.com/caudurodev/firefox-proton-restore/releases/latest)
+   and unzip it.
+2. Double-click **Proton Restore.app**.
+3. Press **Install**.
+
+The app shows which Firefox profile it found, asks once, and offers to restart
+Firefox for you. No Terminal window opens and nothing else is written.
+
+> On the first launch of a downloaded copy macOS says *"Apple cannot check it
+> for malicious software"* — the app is signed ad-hoc, not notarised (that needs
+> a paid Apple Developer ID). Open **System Settings → Privacy & Security**,
+> click **Open Anyway** next to Proton Restore, and double-click again. One time
+> only.
+>
+> The app is a thin wrapper: `macos/Install Proton Restore.applescript` runs the
+> same `install.sh` this repo ships, with dialogs instead of terminal prompts.
+
+### No app, no scripts (any OS)
+
+If you would rather not run anything at all, the same result by hand:
+
+1. Open `about:config` and click **Accept the Risk and Continue**.
+2. Type `legacyUserProfileCustomizations` into the search box.
+3. Click the toggle on the `toolkit.legacyUserProfileCustomizations.stylesheets`
+   row so it reads `true`.
+4. Open `about:support`, find **Profile Folder** and click **Open Folder**.
+5. Drag the **`chrome`** folder from the download into the folder that just
+   opened, so `chrome/userChrome.css` sits next to `prefs.js`.
+6. Quit Firefox completely (macOS: <kbd>Cmd</kbd>+<kbd>Q</kbd>) and start it
+   again.
+
+(Verified in Firefox 162: the search box finds the pref even while "show only
+modified preferences" is on, and the row's toggle button flips it.)
+
+### Windows: double-click
+
+Unzip the release and double-click **`install.bat`**. It runs the PowerShell
+installer in a console window — that is the only window involved, there is
+nothing to type beyond confirming.
+
+### One line, if you prefer a terminal
+
+macOS / Linux:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/caudurodev/firefox-proton-restore/main/get.sh | sh
 ```
 
-Windows — PowerShell:
+Windows PowerShell:
 
 ```powershell
 irm https://raw.githubusercontent.com/caudurodev/firefox-proton-restore/main/install.ps1 | iex
 ```
 
-The installer prints the Firefox profile it found, asks once, copies the theme
-and offers to restart Firefox for you. Prefer to read before running? `get.sh`
-is 40 lines and only downloads the repo and calls `install.sh`.
-
-### Point and click
-
-1. **Download the [latest release](https://github.com/caudurodev/firefox-proton-restore/releases/latest)**
-   (`ProtonRestore.zip`) and unzip it.
-2. Double-click **`install.command`** on macOS, **`install.bat`** on Windows.
-3. Confirm the dialog. That is the whole install.
-
-macOS may refuse the first launch with *"install.command cannot be opened
-because it is from an unidentified developer"* — that is Gatekeeper on an
-unsigned script. Open **System Settings → Privacy & Security**, click
-**Open Anyway** next to it, then double-click again. It only happens once.
-
-### By hand
-
-No scripts, any OS:
-
-1. In `about:config`, set
-   `toolkit.legacyUserProfileCustomizations.stylesheets` to `true`.
-   (This is the pref that lets Firefox read a `chrome` folder at all.)
-2. Open `about:support` and click **Open Profile Folder**.
-3. Copy the `chrome` folder from this repo into that profile folder, so you end
-   up with `…/chrome/userChrome.css` next to `prefs.js`.
-
-Quit Firefox completely (macOS: <kbd>Cmd</kbd>+<kbd>Q</kbd>) and start it again.
+Both print the profile they found, ask once, install, and offer to restart
+Firefox. `get.sh` is 40 lines; it downloads the repo into a temporary folder and
+calls `install.sh`.
 
 ### What the installers touch
 
@@ -119,6 +137,9 @@ chrome/
   variants/
     square-corners.css     optional: no rounding anywhere
     compact.css            optional: tighter toolbars, tabs and menus
+macos/
+  Install Proton Restore.applescript   the double-click app (dialogs)
+  build-app.sh                         builds and ad-hoc signs the .app
 install.sh                 macOS/Linux installer (CLI)
 install.command            double-click entry point for macOS
 install.ps1                Windows installer
